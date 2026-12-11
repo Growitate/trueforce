@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+/*
+  ==========================================================================
+  TRUEFORCE MANPOWER SOLUTIONS — TAILWIND THEME TOKENS
+  Refined architectural dark slate-navy + warm champagne-gold + ivory palette.
+  ==========================================================================
+*/
+@theme {
+  /* Brand Palette (Hex values for universal browser compatibility — no oklch dependency) */
+  --color-navy: #0D1829;
+  --color-navy-deep: #08101C;
+  --color-navy-light: #16263F;
+  --color-royal: #2C4A6E;
+  --color-royal-dark: #1E3552;
+  --color-sky-tint: #B8C4D4;
+  --color-gold: #D4A63A;
+  --color-gold-light: #F0CF7A;
+  --color-gold-dark: #8F670A;
+  --color-ivory: #FBF8F1;
+  --color-ivory-dark: #F3EDE0;
+  --color-ink: #182230;
+  --color-muted: #5A6475;
+  --color-red-500: #EF4444;
+  --color-red-600: #DC2626;
+
+  /* Typography */
+  --font-display: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-script: "Dancing Script", "Brush Script MT", "Segoe Script", cursive;
+  --font-sans: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Layout & Radii */
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --shadow-credibility: 0 24px 60px -12px rgba(13, 24, 41, 0.14), 0 8px 24px -6px rgba(13, 24, 41, 0.08);
+  --shadow-card: 0 14px 40px -10px rgba(13, 24, 41, 0.08);
+  --shadow-card-hover: 0 24px 48px -12px rgba(13, 24, 41, 0.16);
+  --shadow-gold: 0 10px 28px -6px rgba(212, 166, 58, 0.42);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-ivory);
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px));
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  body {
+    font-size: 16px;
+    line-height: 1.68;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: rgba(212, 166, 58, 0.22);
+  }
+
+  /* Prevent iOS horizontal scroll leak without breaking position: sticky */
+  @supports (overflow-x: clip) {
+    html,
+    body {
+      overflow-x: clip;
+    }
+  }
+
+  /* Eliminate 300ms tap delay and accidental double-tap zoom on touch devices */
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+    max-width: 100%;
+  }
+
+  /* Consistent accessible keyboard focus indicator across all browsers */
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 1024px) {
+    body {
+      font-size: 16.5px;
+    }
+  }
+}
+
+/* Full dynamic viewport helper (handles iOS/Android collapsing browser bars) */
+.min-h-viewport {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Primary Gold Gradient Button */
+.btn-gold {
+  background-color: #D4A63A;
+  background-image: linear-gradient(135deg, #D4A63A 0%, #F0CF7A 100%);
+  color: #0D1829;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-gold);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-gold:hover {
+    filter: brightness(1.04);
+    box-shadow: 0 14px 34px -6px rgba(212, 166, 58, 0.56);
+  }
+}
+
+.btn-gold:active {
+  transform: scale(0.985);
+}
+
+/* Eyebrow Label Style (Dark background — WCAG AA+) */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #D4A63A;
+}
+
+/* Eyebrow Label Style (Light ivory/white background — WCAG AA) */
+.eyebrow-light {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8F670A;
+}
+
+/* Script Accent Word inside Headings */
+.script-accent {
+  font-family: var(--font-script);
+  color: #D4A63A;
+  font-weight: 700;
+  font-style: normal;
+  display: inline-block;
+  line-height: 1.05;
+  font-size: 1.16em;
+  padding-inline: 0.08em;
+}
+
+/* Darker gold variant for WCAG AA contrast on light ivory/white backgrounds */
+.script-accent-light {
+  font-family: var(--font-script);
+  color: #9A6F0C;
+  font-weight: 700;
+  display: inline-block;
+  line-height: 1.05;
+  font-size: 1.16em;
+  padding-inline: 0.08em;
+}
+
+/* Refined Dark Architectural Hero Background (No Harsh Blue Spotlight) */
+.hero-navy-bg {
+  background-color: #0D1829;
+  background-image:
+    radial-gradient(circle at 80% 24%, rgba(212, 166, 58, 0.14) 0%, rgba(212, 166, 58, 0) 46%),
+    radial-gradient(circle at 16% 84%, rgba(44, 74, 110, 0.22) 0%, rgba(13, 24, 41, 0) 50%),
+    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 30px 30px;
+}
+
+/* Outlined Oversized Display Typography */
+.outlined-display {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(13, 24, 41, 0.14);
+  -webkit-user-select: none;
+  user-select: none;
+  pointer-events: none;
+  line-height: 0.9;
+}
+
+@supports not (-webkit-text-stroke: 1px black) {
+  .outlined-display {
+    color: rgba(13, 24, 41, 0.08);
+  }
+}
+
+/* Consistent Subtle Charcoal-Navy Photo Treatment + Safari Rounded-Corner Clip Fix */
+.photo-duotone {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+.photo-duotone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 24, 41, 0.08) 0%,
+    rgba(13, 24, 41, 0.18) 60%,
+    rgba(13, 24, 41, 0.52) 100%
+  );
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Cross-browser Hidden Scrollbar for Horizontal Pill Strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Infinite Logo Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marquee-wrapper:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Soft Pulse for Floating WhatsApp Button */
+@keyframes wa-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.42), 0 12px 28px rgba(13, 24, 41, 0.26);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgba(37, 211, 102, 0), 0 12px 28px rgba(13, 24, 41, 0.26);
+  }
+}
+
+.wa-pulse {
+  animation: wa-pulse 2.6s ease-in-out infinite;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+  .wa-pulse {
+    animation: none;
+  }
+}
+
+/* Clean Desktop Print Styles */
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}
